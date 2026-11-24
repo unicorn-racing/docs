@@ -1,0 +1,7 @@
+# Private research tools (system identification, validation harness, real-car data processing, video -> textures).
+# Not needed to run the simulator.
+repositories:
+  sim2real:
+    type: git
+    url: https://github.com/unicorn-racing/sim2real.git
+    version: v0.1.1-beta

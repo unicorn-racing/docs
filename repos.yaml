@@ -1,0 +1,9 @@
+# Repositories of the racing simulator beta (vcstool format: `vcs import < repos.yaml` also works).
+# tools/get_repos.py reads this file without extra packages and can take the repos from a mirror folder (--base).
+# The car, sensor and hall USDs are not a repository to clone: they come as a release archive (sim-assets-<version>.tar.zst,
+# QUICKSTART step 3).
+repositories:
+  sim:
+    type: git
+    url: https://github.com/unicorn-racing/sim.git
+    version: v0.1.1-beta

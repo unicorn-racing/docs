@@ -1,0 +1,8 @@
+# Optional: the racing stack, only for `racing-sim stack` (the sim talks to it over ROS 2 topics and launch arguments).
+# racestack is owned by its own project; build it as its README says (Docker image unicorn-rust:jazzy, target/, ros/.install).
+# Its submodules (crates/unicorn-slam = lidar2d-slam, pitwall) come with it: get_repos.py runs `git submodule update --init`.
+repositories:
+  racestack:
+    type: git
+    url: https://github.com/unicorn-racing/racestack.git
+    version: v0.1.0-beta
