@@ -8,6 +8,9 @@ Mid-360, IMU)를 달아 Isaac Sim에서 달리게 하고, 실차에서 쓰는 �
 
 **시작: [QUICKSTART.md](QUICKSTART.md)** (설치 15~40분, 그 뒤 첫 주행까지 5분 안팎)
 
+코딩 에이전트(Claude Code, Codex 등)에게 맡길 때: **[AGENT_SETUP.md](AGENT_SETUP.md)** 를 주고 "이 md를 보고 Isaac이랑 ROS 세팅해 줘"라고 한다.
+센서 토픽 확인까지 마친 뒤, 팀 스택 racestack을 붙일지, 쓰던 스택을 붙일지, 거기서 멈출지 에이전트가 묻는다.
+
 ## 저장소
 
 | 저장소 | 내용 | 받는 법 |
