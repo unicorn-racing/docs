@@ -1,8 +1,17 @@
 # Optional: the racing stack, only for `racing-sim stack` (the sim talks to it over ROS 2 topics and launch arguments).
-# racestack is owned by its own project; build it as its README says (Docker image unicorn-rust:jazzy, target/, ros/.install).
-# Its submodules (crates/unicorn-slam = lidar2d-slam, pitwall) come with it: get_repos.py runs `git submodule update --init`.
+# racestack is owned by its own project; build it as its README says (Docker image unicorn-rust:jazzy, ros/.install).
+# Layout racestack needs (its README "받기"): the checkout is named unicorn-rs, and the lab's original stack
+# HMCL-UNIST/unicorn-racing-stack (maps, stack_master config, message packages) is a REAL folder next to it:
+#   <work folder>/unicorn-rs/             racestack (submodules crates/unicorn-slam = lidar2d-slam, pitwall)
+#   <work folder>/unicorn-racing-stack/   read by racestack's build (ros/build.sh, ros/install.sh) and tests
+# docker/run.sh mounts <work folder> as /work, so both must be real folders side by side (no symlinks).
+# get_repos.py clones them into those folder names and runs `git submodule update --init` for racestack.
 repositories:
-  racestack:
+  unicorn-rs:
     type: git
     url: https://github.com/unicorn-racing/racestack.git
     version: v0.1.0-beta
+  unicorn-racing-stack:
+    type: git
+    url: https://github.com/HMCL-UNIST/unicorn-racing-stack.git
+    version: 8ce1ea547306dddd31e2242fb1ff73299ffd5b10   # branch jazzy, 2026-10-13 (merge of PR #17); public, no tag
