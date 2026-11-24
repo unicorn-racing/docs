@@ -15,11 +15,12 @@
 
 sudo는 필요 없다. 위 프로그램이 없으면 먼저 설치한다(`sudo apt install git zstd build-essential`; 연구실 장비에는 있다).
 
-연구실 서버의 두 위치를 셸 변수로 둔다(주소는 연구실 공지를 본다).
+저장소와 에셋을 받을 곳을 셸 변수로 둔다. GitHub 조직 `unicorn-racing`(비공개)에서 받으면 초대받은 계정과
+GitHub CLI(`gh auth login`)가 있어야 한다. 연구실 서버에서 받으면 주소는 연구실 공지를 본다.
 
 ```bash
-export UR=<저장소 폴더: 예) 계정@서버:/경로/unicorn-racing, 또는 https://github.com/unicorn-racing>
-export RELEASES=<릴리스 폴더: sim-assets-0.1.1-beta.tar.zst가 있는 곳, 예) 계정@서버:/경로/releases>
+export UR=<저장소 폴더: https://github.com/unicorn-racing, 또는 계정@서버:/경로/unicorn-racing>
+export RELEASES=<서버에서 받을 때만: sim-assets-0.1.1-beta.tar.zst가 있는 폴더, 예) 계정@서버:/경로/releases>
 ```
 
 ## 1. 저장소 받기
@@ -53,11 +54,20 @@ conda 환경 `racing-sim`을 새로 만들고 Isaac Sim 6.2.0, Isaac Lab v3.0.0(
 
 ## 3. 환경 켜기와 에셋 받기 (1분)
 
+GitHub 릴리스에서 받을 때:
+
+```bash
+conda activate racing-sim && cd ~/racing_ws && gh release download v0.1.1-beta --repo unicorn-racing/sim-assets -D releases \
+  && racing-sim fetch-assets $PWD/releases
+```
+
+연구실 서버의 릴리스 폴더에서 받을 때:
+
 ```bash
 conda activate racing-sim && racing-sim fetch-assets $RELEASES
 ```
 
-차·센서 USD와 홀 트윈(USD, 텍스처, 물체) 묶음 15.5 MB를 복사하고 체크섬을 확인한 뒤 `~/.local/share/racing-sim/assets`에 푼다.
+어느 쪽이든 차·센서 USD와 홀 트윈(USD, 텍스처, 물체) 묶음 15.5 MB를 복사하고 체크섬을 확인한 뒤 `~/.local/share/racing-sim/assets`에 푼다.
 
 보여야 하는 것: `archive sha256 ok`와 `84 files ok, version 0.1.1-beta`.
 
