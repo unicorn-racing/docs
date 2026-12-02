@@ -40,7 +40,7 @@ df -h ~ | tail -1; command -v git zstd gcc make conda gh docker; uptime
 
 ### 2-1. 저장소 접근
 
-저장소는 GitHub 조직 `unicorn-racing`의 **비공개** 저장소다. 사용자의 GitHub 계정이 조직 구성원이어야 받을 수 있다.
+시뮬레이터와 에셋 저장소(`sim`, `sim-assets`)는 GitHub 조직 `unicorn-racing`의 **비공개** 저장소다. 사용자의 GitHub 계정이 조직 구성원이어야 받을 수 있다.
 
 ```bash
 gh auth status && git ls-remote https://github.com/unicorn-racing/sim.git v0.1.1-beta

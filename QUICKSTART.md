@@ -15,7 +15,7 @@
 
 sudo는 필요 없다. 위 프로그램이 없으면 먼저 설치한다(`sudo apt install git zstd build-essential`; 연구실 장비에는 있다).
 
-저장소와 에셋을 받을 곳을 셸 변수로 둔다. GitHub 조직 `unicorn-racing`(비공개)에서 받으면 초대받은 계정과
+저장소와 에셋을 받을 곳을 셸 변수로 둔다. GitHub 조직 `unicorn-racing`의 비공개 저장소(`sim`, `sim-assets` 등)를 받으면 초대받은 계정과
 GitHub CLI(`gh auth login`)가 있어야 한다. 연구실 서버에서 받으면 주소는 연구실 공지를 본다.
 
 ```bash
