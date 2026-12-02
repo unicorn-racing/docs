@@ -1,10 +1,59 @@
-# unicorn-racing
+<!-- ur-header:start -->
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/unicorn-racing/.github/main/profile/assets/logo-dark.png">
+    <img src="https://raw.githubusercontent.com/unicorn-racing/.github/main/profile/assets/logo-light.png" alt="UNICORN Racing" width="150">
+  </picture>
+</p>
+
+<h1 align="center">UNICORN Racing · docs</h1>
+
+<p align="center"><b>Start here: the simulator, the assets and the racing stack, installed in one go</b></p>
+
+<p align="center">
+  <img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-2ED47A?style=flat-square">
+  <img alt="Isaac Sim: 6.2" src="https://img.shields.io/badge/Isaac%20Sim-6.2-76B900?style=flat-square&logo=nvidia&logoColor=white">
+  <img alt="ROS 2: Jazzy" src="https://img.shields.io/badge/ROS%202-Jazzy-22314E?style=flat-square&logo=ros&logoColor=white">
+  <img alt="version: 0.1.1-beta" src="https://img.shields.io/badge/version-0.1.1--beta-6E8BFF?style=flat-square">
+</p>
+
+<p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/pitwall">pitwall</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim">sim</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <a href="https://github.com/unicorn-racing/sim2real">sim2real</a> · <b>docs</b></sub></p>
+
+<p align="center">
+  <img src="img/demo_topview.gif" alt="racing-sim demo, top view" width="100%">
+</p>
+
+<p align="center"><sub><code>racing-sim demo</code>: the car on the duct track in the hall twin</sub></p>
+
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**🚀 QUICKSTART**<br>
+Install in 15-40 minutes, first drive in about 5: <a href="QUICKSTART.md">QUICKSTART.md</a>.
+
+</td>
+<td width="33%" valign="top">
+
+**🤖 For your agent**<br>
+Give <a href="AGENT_SETUP.md">AGENT_SETUP.md</a> to Claude Code or Codex: it sets up Isaac and ROS and asks which stack to plug.
+
+</td>
+<td width="33%" valign="top">
+
+**🗺️ Repositories**<br>
+<code>repos*.yaml</code> lists every repository at the tested version; <a href="ROADMAP.md">ROADMAP.md</a> what comes next.
+
+</td>
+</tr>
+</table>
+
+<!-- ur-header:end -->
 
 1:10 자율주행 레이싱카 UNICORN의 시뮬레이터와 도구를 모은 조직의 안내 저장소다. 지금 버전은 연구실 공유용
 **0.1.1-beta**: 실험 홀의 디지털 트윈 안에 덕트로 트랙을 깔고, 실차 기록으로 맞춘 차에 실차와 같은 센서(2D 라이다,
 Mid-360, IMU)를 달아 Isaac Sim에서 달리게 하고, 실차에서 쓰는 레이싱 스택을 ROS 2로 그대로 붙인다.
 
-![데모: 홀 트윈 + 덕트 타원 + O3 F 차](img/hall_overview.png)
 
 **시작: [QUICKSTART.md](QUICKSTART.md)** (설치 15~40분, 그 뒤 첫 주행까지 5분 안팎)
 
