@@ -17,6 +17,8 @@
   <img alt="version: 0.1.1-beta" src="https://img.shields.io/badge/version-0.1.1--beta-6E8BFF?style=flat-square">
 </p>
 
+<p align="center"><b>English</b> · <a href="README.ko.md">한국어</a></p>
+
 <p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/ur-pit">ur-pit</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim">sim</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <a href="https://github.com/unicorn-racing/sim2real">sim2real</a> · <b>docs</b></sub></p>
 
 <p align="center">
@@ -50,7 +52,6 @@ Give <a href="AGENT_SETUP.md">AGENT_SETUP.md</a> to Claude Code or Codex: it set
 
 <!-- ur-header:end -->
 
-**English** · [한국어](README.ko.md)
 
 This is the guide repository of the organization that collects the simulator and tools for UNICORN, a 1:10 autonomous racing car.
 The current version is **0.1.1-beta**, for sharing within the lab. A track is laid out with ducts inside a digital twin of the lab's

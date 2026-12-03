@@ -17,6 +17,8 @@
   <img alt="version: 0.1.1-beta" src="https://img.shields.io/badge/version-0.1.1--beta-6E8BFF?style=flat-square">
 </p>
 
+<p align="center"><a href="README.md">English</a> · <b>한국어</b></p>
+
 <p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/ur-pit">ur-pit</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/sim">sim</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <a href="https://github.com/unicorn-racing/sim2real">sim2real</a> · <b>docs</b></sub></p>
 
 <p align="center">
@@ -50,7 +52,6 @@ Give <a href="AGENT_SETUP.md">AGENT_SETUP.md</a> to Claude Code or Codex: it set
 
 <!-- ur-header:end -->
 
-[English](README.md) · **한국어**
 
 1:10 자율주행 레이싱카 UNICORN의 시뮬레이터와 도구를 모은 조직의 안내 저장소다. 지금 버전은 연구실 공유용
 **0.1.1-beta**: 실험 홀의 디지털 트윈 안에 덕트로 트랙을 깔고, 실차 기록으로 맞춘 차에 실차와 같은 센서(2D 라이다,
