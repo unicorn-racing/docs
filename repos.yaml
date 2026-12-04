@@ -5,5 +5,5 @@
 repositories:
   sim:
     type: git
-    url: https://github.com/unicorn-racing/sim.git
+    url: https://github.com/unicorn-racing/sim-isaac.git
     version: v0.1.1-beta
