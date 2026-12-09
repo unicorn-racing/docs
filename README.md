@@ -22,10 +22,10 @@
 <p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/ur-pit">ur-pit</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/ur-isaac">ur-isaac</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <a href="https://github.com/unicorn-racing/sim2real">sim2real</a> · <b>docs</b></sub></p>
 
 <p align="center">
-  <img src="img/demo_topview.gif" alt="racing-sim demo, top view" width="100%">
+  <img src="img/demo_topview.gif" alt="ur-isaac demo, top view" width="100%">
 </p>
 
-<p align="center"><sub><code>racing-sim demo</code>: the car on the duct track in the hall twin</sub></p>
+<p align="center"><sub><code>ur-isaac demo</code>: the car on the duct track in the hall twin</sub></p>
 
 <table>
 <tr>
@@ -83,7 +83,7 @@ After it has checked the sensor topics, the agent asks whether to plug in the te
 | Repository | Contents | How to get it |
 |---|---|---|
 | `docs` (this one) | Guide, QUICKSTART, repository lists (`repos*.yaml`), roadmap | `git clone` |
-| `sim` | Simulator: RacingSim, car (UNICORN) and sensor configs, O3 car, hall and duct world, ROS 2 interface, `racing-sim` command, TUTORIAL | `repos.yaml` |
+| `sim` (repository `ur-isaac`) | UR-Isaac simulator: RacingSim, car (UNICORN) and sensor configs, O3 car, hall and duct world, ROS 2 interface, `ur-isaac` command, TUTORIAL | `repos.yaml` |
 | `sim-assets` | Car and sensor USD, Mid-360 scan pattern, hall twin USD, textures, object assets (61 MB) | Release bundle `sim-assets-0.1.1-beta.tar.zst` (15.5 MB) |
 | `racestack` | Racing stack (Rust, Docker). Maintained by another project in this organization. Clone it into the folder `unicorn-rs`; it builds only if the lab's original stack [`HMCL-UNIST/unicorn-racing-stack`](https://github.com/HMCL-UNIST/unicorn-racing-stack) (public) is in the folder next to it. To get and build it: TUTORIAL 2-2 in `sim`, [racestack README](https://github.com/unicorn-racing/racestack#readme) | `repos-stack.yaml` (only when you plug in the stack; it fetches the two folders in that layout) |
 | `sim2real` | Private research tools: vehicle model fitting, validation, real-car data processing, video → texture | `repos-research.yaml` |
