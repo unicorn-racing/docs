@@ -80,7 +80,7 @@ racing-sim check
 GPU와 드라이버, Python, Isaac Sim과 Isaac Lab 버전, Isaac 안의 ROS 2, 에셋 체크섬, Docker, 디스크, CPU 부하를 본다.
 
 보여야 하는 것: 마지막 줄 `READY: 0 failed, N warnings`. `[WARN] Docker`, `[WARN] RACESTACK`는 스택을 돌릴 때만 필요하므로
-지금은 괜찮다. `[FAIL]`이 있으면 그 줄의 안내를 따르고, 모르겠으면 [sim의 FAQ](https://github.com/unicorn-racing/sim-isaac/blob/main/FAQ.md)를 본다.
+지금은 괜찮다. `[FAIL]`이 있으면 그 줄의 안내를 따르고, 모르겠으면 [sim의 FAQ](https://github.com/unicorn-racing/ur-isaac/blob/main/FAQ.md)를 본다.
 
 ## 5. 데모: 홀에서 차가 달린다 (2~3분)
 
@@ -112,7 +112,7 @@ racing-sim demo
 ![demo top view](img/demo_topview.gif)
 
 창으로 보고 싶으면 `racing-sim demo -- --viz kit` (`--` 뒤는 시뮬레이터에 그대로 넘어간다). `rtf`가 1보다 많이 작으면
-다른 작업이 CPU를 쓰고 있는 것이다([KNOWN_ISSUES](https://github.com/unicorn-racing/sim-isaac/blob/main/KNOWN_ISSUES.md)).
+다른 작업이 CPU를 쓰고 있는 것이다([KNOWN_ISSUES](https://github.com/unicorn-racing/ur-isaac/blob/main/KNOWN_ISSUES.md)).
 
 ## 다음
 

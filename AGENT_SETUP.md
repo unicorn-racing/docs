@@ -43,7 +43,7 @@ df -h ~ | tail -1; command -v git zstd gcc make conda gh docker; uptime
 시뮬레이터와 에셋 저장소(`sim`, `sim-assets`)는 GitHub 조직 `unicorn-racing`의 **비공개** 저장소다. 사용자의 GitHub 계정이 조직 구성원이어야 받을 수 있다.
 
 ```bash
-gh auth status && git ls-remote https://github.com/unicorn-racing/sim-isaac.git v0.1.1-beta
+gh auth status && git ls-remote https://github.com/unicorn-racing/ur-isaac.git v0.1.1-beta
 ```
 
 확인: 태그 한 줄이 나온다. 실패하면 멈추고 사용자에게 둘 중 하나를 부탁한다. 조직 초대를 수락하는 것(GitHub 알림 또는 메일), 또는
