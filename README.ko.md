@@ -22,10 +22,10 @@
 <p align="center"><sub><a href="https://github.com/unicorn-racing/racestack">racestack</a> · <a href="https://github.com/unicorn-racing/ur-pit">ur-pit</a> · <a href="https://github.com/unicorn-racing/lidar2d-slam">lidar2d-slam</a> · <a href="https://github.com/unicorn-racing/ur-isaac">ur-isaac</a> · <a href="https://github.com/unicorn-racing/sim-assets">sim-assets</a> · <a href="https://github.com/unicorn-racing/sim2real">sim2real</a> · <b>docs</b></sub></p>
 
 <p align="center">
-  <img src="img/demo_topview.gif" alt="racing-sim demo, top view" width="100%">
+  <img src="img/demo_topview.gif" alt="ur-isaac demo, top view" width="100%">
 </p>
 
-<p align="center"><sub><code>racing-sim demo</code>: the car on the duct track in the hall twin</sub></p>
+<p align="center"><sub><code>ur-isaac demo</code>: the car on the duct track in the hall twin</sub></p>
 
 <table>
 <tr>
@@ -82,7 +82,7 @@ https://github.com/unicorn-racing/docs 를 ~/racing_ws/docs 에 받고 README.md
 | 저장소 | 내용 | 받는 법 |
 |---|---|---|
 | `docs` (이것) | 안내, QUICKSTART, 저장소 목록(`repos*.yaml`), 로드맵 | `git clone` |
-| `sim` | 시뮬레이터: RacingSim, 차(UNICORN)·센서 설정, O3 차, 홀·덕트 월드, ROS 2 인터페이스, `racing-sim` 명령, TUTORIAL | `repos.yaml` |
+| `sim` (저장소 `ur-isaac`) | UR-Isaac 시뮬레이터: RacingSim, 차(UNICORN)·센서 설정, O3 차, 홀·덕트 월드, ROS 2 인터페이스, `ur-isaac` 명령, TUTORIAL | `repos.yaml` |
 | `sim-assets` | 차·센서 USD, Mid-360 스캔 패턴, 홀 트윈 USD, 텍스처, 물체 에셋 (61 MB) | 릴리스 묶음 `sim-assets-0.1.1-beta.tar.zst` (15.5 MB) |
 | `racestack` | 레이싱 스택(Rust, Docker). 이 조직의 다른 프로젝트가 관리. 폴더 `unicorn-rs`에 받고, 옆 폴더에 연구실 원래 스택 [`HMCL-UNIST/unicorn-racing-stack`](https://github.com/HMCL-UNIST/unicorn-racing-stack)(공개)이 있어야 빌드된다. 받기·빌드: `sim`의 TUTORIAL 2-2, [racestack README](https://github.com/unicorn-racing/racestack#readme) | `repos-stack.yaml` (스택을 붙일 때만; 두 폴더를 그 배치로 받는다) |
 | `sim2real` | 비공개 연구 도구: 차량 모델 맞춤, 검증, 실차 데이터 처리, 영상 → 텍스처 | `repos-research.yaml` |

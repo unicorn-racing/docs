@@ -1,4 +1,4 @@
-# Optional: the racing stack, only for `racing-sim stack` (the sim talks to it over ROS 2 topics and launch arguments).
+# Optional: the racing stack, only for `ur-isaac stack` (the sim talks to it over ROS 2 topics and launch arguments).
 # racestack is owned by its own project; build it as its README says (Docker image unicorn-rust:jazzy, ros/.install).
 # Layout racestack needs (its README "받기"): the checkout is named unicorn-rs, and the lab's original stack
 # HMCL-UNIST/unicorn-racing-stack (maps, stack_master config, message packages) is a REAL folder next to it:

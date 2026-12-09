@@ -3,7 +3,10 @@
 # The car, sensor and hall USDs are not a repository to clone: they come as a release archive (sim-assets-<version>.tar.zst,
 # QUICKSTART step 3).
 repositories:
+  # UR-Isaac (repository ur-isaac, formerly sim / sim-isaac). The key is the folder it is cloned into: still `sim` in
+  # 0.2.x so existing installs (pip install -e ~/racing_ws/sim) keep working; it becomes `ur-isaac` in the next release
+  # (then run `pip install -e` again in the new folder).
   sim:
     type: git
     url: https://github.com/unicorn-racing/ur-isaac.git
-    version: v0.1.1-beta
+    version: v0.2.0

@@ -10,11 +10,11 @@
 
 ## 0. 규칙 (모든 단계에 적용)
 
-1. **버전을 바꾸지 않는다.** Isaac Sim 6.2.0, Isaac Lab v3.0.0, Python 3.12, 저장소 태그(`sim` `v0.1.1-beta`, racestack `v0.1.0-beta`)는
+1. **버전을 바꾸지 않는다.** Isaac Sim 6.2.0, Isaac Lab v3.0.0, Python 3.12, 저장소 태그(`sim` = UR-Isaac `v0.2.0`, racestack `v0.1.0-beta`)는
    고정이다. 막혀도 다른 버전을 깔거나 `pip install -U`를 하지 않는다. `sim/KNOWN_ISSUES.md`와 `sim/FAQ.md`를 먼저 보고,
    그래도 안 되면 멈추고 사용자에게 보고한다.
 2. **sudo, 드라이버, 시스템 패키지는 사용자에게 먼저 묻는다.** 설치 스크립트 자체는 sudo가 필요 없다.
-3. **받은 저장소의 파일을 고치지 않는다.** 바꿀 것은 명령 옵션(`racing-sim demo -- <옵션>`)과 환경 변수로 바꾼다.
+3. **받은 저장소의 파일을 고치지 않는다.** 바꿀 것은 명령 옵션(`ur-isaac demo -- <옵션>`)과 환경 변수로 바꾼다.
    고쳐야만 될 것 같으면 멈추고 묻는다.
 4. **ROS 도메인을 따로 쓴다.** 같은 연구실 망의 다른 사람과 토픽이 섞이지 않게 `ROS_DOMAIN_ID`를 1~101 가운데 하나로 정한다.
    기본 97은 다른 사람도 쓴다. 사용자에게 정해 둔 번호가 있는지 묻고, 없으면 하나 골라 알린다. 아래의 `$DOMAIN`이 그 값이다.
@@ -43,7 +43,7 @@ df -h ~ | tail -1; command -v git zstd gcc make conda gh docker; uptime
 시뮬레이터와 에셋 저장소(`sim`, `sim-assets`)는 GitHub 조직 `unicorn-racing`의 **비공개** 저장소다. 사용자의 GitHub 계정이 조직 구성원이어야 받을 수 있다.
 
 ```bash
-gh auth status && git ls-remote https://github.com/unicorn-racing/ur-isaac.git v0.1.1-beta
+gh auth status && git ls-remote https://github.com/unicorn-racing/ur-isaac.git v0.2.0
 ```
 
 확인: 태그 한 줄이 나온다. 실패하면 멈추고 사용자에게 둘 중 하나를 부탁한다. 조직 초대를 수락하는 것(GitHub 알림 또는 메일), 또는
@@ -57,7 +57,7 @@ git clone -q https://github.com/unicorn-racing/docs
 python3 docs/tools/get_repos.py docs/repos.yaml --base https://github.com/unicorn-racing
 ```
 
-확인: `[get_repos] sim ... @ v0.1.1-beta`가 찍히고, `ls ~/racing_ws`에 `docs  sim`이 있다.
+확인: `[get_repos] sim ... @ v0.2.0`가 찍히고, `ls ~/racing_ws`에 `docs  sim`이 있다.
 
 ### 2-3. 설치 (15~40분)
 
@@ -65,10 +65,10 @@ python3 docs/tools/get_repos.py docs/repos.yaml --base https://github.com/unicor
 cd ~/racing_ws && bash sim/install.sh
 ```
 
-conda 환경 `racing-sim`을 새로 만든다. 이미 같은 이름의 환경이 있으면 지우지 말고 사용자에게 묻는다. 다른 이름을 쓰려면
-`RACING_SIM_ENV=<이름> bash sim/install.sh`이고, 아래의 `racing-sim`도 그 이름으로 바꾼다. 진행은 `~/racing_ws/install-racing-sim.log`에 남는다.
+conda 환경 `ur-isaac`을 새로 만든다. 이미 같은 이름의 환경이 있으면 지우지 말고 사용자에게 묻는다. 다른 이름을 쓰려면
+`UR_ISAAC_ENV=<이름> bash sim/install.sh`이고, 아래의 `ur-isaac`도 그 이름으로 바꾼다. 진행은 `~/racing_ws/install-ur-isaac.log`에 남는다.
 
-확인: 마지막에 버전 표(`isaacsim 6.2.0.0`, `isaaclab 28.0.0`, `unicorn-sim 0.1.1b0` 등)와 `done. Next: ...`가 나온다.
+확인: 마지막에 버전 표(`isaacsim 6.2.0.0`, `isaaclab 28.0.0`, `ur-isaac 0.2.0` 등)와 `done. Next: ...`가 나온다.
 
 ### 2-4. 에셋 (1분)
 
@@ -77,18 +77,18 @@ conda 환경 `racing-sim`을 새로 만든다. 이미 같은 이름의 환경이
 ```bash
 cd ~/racing_ws && mkdir -p releases
 gh release download v0.1.1-beta --repo unicorn-racing/sim-assets -D releases
-eval "$(conda shell.bash hook)" && conda activate racing-sim
-racing-sim fetch-assets ~/racing_ws/releases
+eval "$(conda shell.bash hook)" && conda activate ur-isaac
+ur-isaac fetch-assets ~/racing_ws/releases
 ```
 
-확인: `archive sha256 ok`와 `84 files ok, version 0.1.1-beta`. 에셋은 `~/.local/share/racing-sim/assets`에 풀리고,
-위치가 `~/.config/racing-sim/config.yaml`에 적힌다.
+확인: `archive sha256 ok`와 `84 files ok, version 0.1.1-beta`. 에셋은 `~/.local/share/ur-isaac/assets`에 풀리고,
+위치가 `~/.config/ur-isaac/config.yaml`에 적힌다.
 
 ### 2-5. 점검과 데모 (5분)
 
 ```bash
-racing-sim check
-racing-sim demo --domain $DOMAIN
+ur-isaac check
+ur-isaac demo --domain $DOMAIN
 ```
 
 확인:
@@ -102,7 +102,7 @@ racing-sim demo --domain $DOMAIN
 시뮬레이터를 차가 서서 기다리는 상태로 띄운다(백그라운드, 기록 파일로):
 
 ```bash
-racing-sim demo --domain $DOMAIN --seconds 600 --speed 0 --record "" > ~/racing_ws/sim_idle.log 2>&1 &
+ur-isaac demo --domain $DOMAIN --seconds 600 --speed 0 --record "" > ~/racing_ws/sim_idle.log 2>&1 &
 ```
 
 `sim_idle.log`에 `[ros2_sim] ready`가 나올 때까지 기다린다. 그다음 ROS 2 Jazzy로 확인한다. 호스트에 ROS 2 Jazzy가 있으면
@@ -151,11 +151,11 @@ docker build -t unicorn-rust:jazzy docker/
 cargo build --release
 docker/run.sh ros/install.sh
 docker/run.sh env CARGO_TARGET_DIR=/work/unicorn-rs/target/slam-ros bash ros/slam_install.sh
-cd ~/racing_ws && export RACESTACK=~/racing_ws/unicorn-rs && racing-sim check
+cd ~/racing_ws && export RACESTACK=~/racing_ws/unicorn-rs && ur-isaac check
 ```
 
 확인: `get_repos`가 `unicorn-rs`(태그 `v0.1.0-beta`)와 `unicorn-racing-stack: 8ce1ea5`를 받는다. `ros/install.sh` 끝에
-`installed 53 nodes`, `slam_install.sh` 끝에 `installed into .../target/slam-ros/prefix`. `racing-sim check`에 `[OK] Docker`,
+`installed 53 nodes`, `slam_install.sh` 끝에 `installed into .../target/slam-ros/prefix`. `ur-isaac check`에 `[OK] Docker`,
 `[OK] stack image`, `[OK] RACESTACK`가 나온다.
 
 2절의 대기 시뮬레이터를 끈 다음 연결을 확인한다. 스택 명령은 도메인을 환경 변수 `DOMAIN`으로 받는다.
@@ -163,7 +163,7 @@ cd ~/racing_ws && export RACESTACK=~/racing_ws/unicorn-rs && racing-sim check
 약 0.21초를 써서, 기계를 다른 일과 나눠 쓰면 실시간을 놓친다.
 
 ```bash
-SENSORS=scan,imu DOMAIN=$DOMAIN racing-sim stack check runs/stack_check 25      # 1분: 시뮬레이터 + 스택 컨테이너, 대본 운전자가 25초
+SENSORS=scan,imu DOMAIN=$DOMAIN ur-isaac stack check runs/stack_check 25      # 1분: 시뮬레이터 + 스택 컨테이너, 대본 운전자가 25초
 ```
 
 확인: `[ros2_sim] ready`, 끝에 `[run] results in .../runs/stack_check`.
@@ -171,7 +171,7 @@ SENSORS=scan,imu DOMAIN=$DOMAIN racing-sim stack check runs/stack_check 25      
 사용자가 원하면 실차와 같은 순서 전체를 돌린다(약 8분, 지도 → 레이스라인 → 자기 위치 추정으로 레이스):
 
 ```bash
-SENSORS=scan,imu DOMAIN=$DOMAIN racing-sim stack all runs/stack_all
+SENSORS=scan,imu DOMAIN=$DOMAIN ur-isaac stack all runs/stack_all
 ```
 
 확인: `[stack] 1/5` ~ `5/5`, `runs/stack_all/laps.md`에 랩 20~21초.
@@ -193,7 +193,7 @@ SENSORS=scan,imu DOMAIN=$DOMAIN racing-sim stack all runs/stack_all
 5. `base_link`와 센서 frame 이름. 스택이 `base_link → laser` 같은 정적 TF를 직접 내나.
 6. 지도: 어느 트랙에서 달릴까. 덕트 타원(`--track`), 또는 스택의 지도 파일(`--map <yaml> --start x,y,yaw`).
 
-맞추는 방법: 스택은 고치지 않고 **시뮬레이터 옵션으로** 맞춘다. `racing-sim demo --domain $DOMAIN --speed 0 --seconds 600 -- <옵션>`에
+맞추는 방법: 스택은 고치지 않고 **시뮬레이터 옵션으로** 맞춘다. `ur-isaac demo --domain $DOMAIN --speed 0 --seconds 600 -- <옵션>`에
 `--scan-topic`, `--odom-topic`, `--wheel-odom-topic`, `--drive-topic`, `--initialpose-topic`, `--no-map-tf`, `--no-laser-tf`,
 `--map`, `--start`, `--no-map-publish`를 쓴다(뜻은 STACK_CONTRACT 1~5절, 전체 목록은
 `python sim/scripts/ros2_sim.py --help`). 스택 쪽 launch 인자만으로 안 되는 것(토픽 이름이 코드에 박힌 것 등)은 고치기 전에
@@ -209,9 +209,9 @@ Docker면 `--network host --ipc host`를 쓴다.
 
 - 한 것과 결과: 설치한 버전 표, `check` 결과, 데모의 랩과 접촉, 토픽 주기, (스택을 붙였으면) `stack check`나 `laps.md`의 결과.
 - 쓴 값: `ROS_DOMAIN_ID`, conda 환경 이름, 폴더(`~/racing_ws`), 시뮬레이터에 준 옵션.
-- 다시 띄우는 명령 한두 줄. 예: `conda activate racing-sim && racing-sim demo --domain $DOMAIN`.
+- 다시 띄우는 명령 한두 줄. 예: `conda activate ur-isaac && ur-isaac demo --domain $DOMAIN`.
 - 막힌 것과 하지 않은 것. 추측은 추측이라고 쓴다.
-- 지우는 법: `conda env remove -n racing-sim && rm -rf ~/racing_ws ~/.local/share/racing-sim ~/.config/racing-sim`
+- 지우는 법: `conda env remove -n ur-isaac && rm -rf ~/racing_ws ~/.local/share/ur-isaac ~/.config/ur-isaac`
   (racestack을 받았으면 Docker 이미지 `unicorn-rust:jazzy`도 `docker rmi`로 지운다).
 
 문제를 알릴 곳: 이 조직의 `sim` 저장소 담당자. 보고에 `sim_idle.log`나 결과 폴더의 `summary.json`을 붙이면 된다.
